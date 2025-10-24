@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - QuickBite Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+        
+        /* Header styles */
+        header {
+            background: #dc2626;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(220, 38, 38, 0.3);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .active {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.9) 0%, rgba(239, 68, 68, 0.8) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Contact sections */
+        .contact-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .section-heading {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #dc2626;
+            text-align: center;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #dc2626;
+            text-align: center;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #dc2626;
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Map section */
+        .map-section {
+            padding: 3rem 0;
+            background: linear-gradient(to bottom, #fef2f2, #ffffff);
+        }
+        
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .map-wrapper {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            height: 450px;
+            margin-top: 1.5rem;
+        }
+        
+        #contact-map {
+            height: 100%;
+            width: 100%;
+        }
+        
+        /* Contact form */
+        .form-section {
+            background-color: #f8f8f8;
+            padding: 4rem 2rem;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            color: #1a1a1a;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 5px;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #dc2626;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .submit-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            background: #b91c1c;
+        }
+        
+        /* FAQ section */
+        .faq-section {
+            padding: 4rem 2rem;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            background: #dc2626;
+            color: white;
+            padding: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            background: white;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 1.2rem;
+            max-height: 500px;
+        }
+        
+        /* Footer styles */
+        footer {
+            background: #dc2626;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .footer-section p {
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: opacity 0.3s ease;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        
+        .social-link.facebook {
+            background: #4267B2;
+        }
+        
+        .social-link.instagram {
+            background: #E4405F;
+        }
+        
+        .social-link.twitter {
+            background: #1DA1F2;
+        }
+        
+        .social-link:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.8);
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-wrapper {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header section with navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🍕 QuickBite Delivery</div>
+            <nav>
+                <ul>
+                    <li><a href="Menu.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="contactus.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero section -->
+    <section class="hero">
+        <h1>Get In Touch With Us</h1>
+        <p>We're here to help with any questions about our services, delivery, or partnerships</p>
+    </section>
+
+    <!-- Contact methods section -->
+    <section class="contact-section">
+        <h2 class="section-heading">Contact Methods</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3>Call Us</h3>
+                <div class="contact-info">
+                    <p><strong>Customer Service:</strong></p>
+                    <p>(265) 892-222-222</p>
+                    <p><strong>Business Inquiries:</strong></p>
+                    <p>(265) 893-333-333</p>
+                </div>
+                <p>Available 7:00 AM - 10:00 PM</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email Us</h3>
+                <div class="contact-info">
+                    <p><strong>Orders & Support:</strong></p>
+                    <p>orders@quickbitedelivery.com</p>
+                    <p><strong>Business & Partnerships:</strong></p>
+                    <p>partners@quickbitedelivery.com</p>
+                </div>
+                <p>Response within 24 hours</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Visit Us</h3>
+                <div class="contact-info">
+                    <p><strong>Main Office:</strong></p>
+                    <p>123 Foodie Area, Chitawila</p>
+                    <p>Blantyre, Malawi</p>
+                </div>
+                <p>Open Monday - Friday, 8:00 AM - 5:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map section -->
+    <section class="map-section">
+        <div class="map-container">
+            <h2 class="section-heading">Find Us Here</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Visit our kitchen or pick-up point at 123 Foodie Area, Chitawila, Blantyre, Malawi
+            </p>
+            <div class="map-wrapper">
+                <div id="contact-map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact form section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2 class="section-heading">Send Us a Message</h2>
+            <form id="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="" disabled selected>Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="order">Order Issue</option>
+                            <option value="delivery">Delivery Question</option>
+                            <option value="partnership">Partnership Opportunity</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Enter your message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ section -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <h2 class="section-heading">Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are your delivery hours?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We deliver from 7:00 AM to 10:00 PM daily, including weekends and holidays. Some restaurants may have different operating hours.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Which areas in Blantyre do you deliver to?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We currently deliver to all major areas in Blantyre including Chitawila, Limbe, Nyambadwe, Ndirande, and surrounding suburbs.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How can I track my order?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Once your order is confirmed, you'll receive a tracking link via SMS. You can also track your order in real-time through our website or mobile app.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What payment methods do you accept?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We accept cash on delivery, mobile money (Airtel Money and TNM Mpamba), and bank transfers for larger orders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>📧 orders@quickbitedelivery.com</p>
+                    <p>📞 (265) 892-222-222</p>
+                    <p>📍 Serving Blantyre & Surrounding Areas</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com" class="social-link facebook">Facebook</a>
+                        <a href="www.instagram.com" class="social-link instagram">Instagram</a>
+                        <a href="www.twitter.com" class="social-link twitter">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 QuickBite Delivery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS for interactive map -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize the map
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize map centered on Blantyre, Malawi
+            const map = L.map('contact-map').setView([-15.7861, 35.0058], 13);
+            
+            // Add OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            // Add marker for QuickBite Delivery location in Chitawila, Blantyre
+            const quickbiteLocation = L.marker([-15.7911, 35.0289]).addTo(map);
+            quickbiteLocation.bindPopup(`
+                <b>QuickBite Delivery</b><br>
+                123 Foodie Area, Chitawila<br>
+                Blantyre, Malawi<br>
+                📞 (265) 892-222-222
+            `).openPopup();
+            
+            // FAQ functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isActive = answer.classList.contains('active');
+                    
+                    // Close all answers
+                    document.querySelectorAll('.faq-answer').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Toggle current answer
+                    if (!isActive) {
+                        answer.classList.add('active');
+                        this.querySelector('span:last-child').textContent = '-';
+                    } else {
+                        this.querySelector('span:last-child').textContent = '+';
+                    }
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const name = formData.get('name');
+                const subject = formData.get('subject');
+                
+                // In a real application, you would send this data to a server
+                // For now, we'll just show a success message
+                alert(`Thank you, ${name}! Your ${subject} message has been sent. We'll get back to you soon.`);
+                
+                // Reset form
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>

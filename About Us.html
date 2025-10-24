@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - QuickBite Delivery | Fast Food Delivery in Malawi</title>
+    <meta name="description" content="Discover QuickBite Delivery's story - Malawi's fastest food delivery service. 18+ years delivering fresh meals from 100+ restaurants across Blantyre.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+        
+        /* Header styles */
+        header {
+            background: #dc2626;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(220, 38, 38, 0.3);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .active {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .cta-button {
+            background: white;
+            color: #dc2626;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.9) 0%, rgba(239, 68, 68, 0.8) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23dc2626"/><path d="M0 0L100 100M100 0L0 100" stroke="%23ef4444" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #dc2626;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #dc2626;
+            transform: translateY(-3px);
+        }
+        
+        /* Video section */
+        .video-section {
+            padding: 3rem 0;
+            background: linear-gradient(to bottom, #fef2f2, #ffffff);
+        }
+        
+        .video-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        .video-container h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #dc2626;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Content sections */
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .section-heading {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #dc2626;
+            text-align: center;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #dc2626;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .content-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #dc2626;
+        }
+        
+        .content-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .content-card li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .content-card li:before {
+            content: "•";
+            color: #dc2626;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+        
+        /* Stats section */
+        .stats-section {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .stats-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            padding: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Team section */
+        .team-section {
+            background-color: #f8f8f8;
+            padding: 4rem 2rem;
+        }
+        
+        .team-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-image {
+            height: 200px;
+            background-color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+        
+        .member-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .member-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #dc2626;
+        }
+        
+        .member-info p {
+            color: #666;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: #f8f8f8;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #dc2626;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: #dc2626;
+        }
+        
+        /* Footer styles */
+        footer {
+            background: #dc2626;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .footer-section p {
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: opacity 0.3s ease;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        
+        .social-link.facebook {
+            background: #4267B2;
+        }
+        
+        .social-link.instagram {
+            background: #E4405F;
+        }
+        
+        .social-link.twitter {
+            background: #1DA1F2;
+        }
+        
+        .social-link:hover {
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.8);
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .cta-button {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header section with navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🍕 QuickBite Delivery</div>
+            <nav>
+                <ul>
+                    <li><a href="Menu.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="About Us.html" class="active">About Us</a></li>
+                    <li><a href="contactus.html">Contact</a></li>
+                       <a href="Menu.html" class="cta-button">Order Now</a>
+                </ul>
+             
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero section -->
+    <section class="hero">
+        <h1>About QuickBite Delivery</h1>
+        <p>Discover our story, mission, and the values that drive us to deliver exceptional food experiences across Malawi</p>
+        <div class="hero-buttons">
+            <a href="Menu.html" class="btn-primary">Order Food Now</a>
+            <a href="contactus.html" class="btn-secondary">Become a Partner</a>
+        </div>
+    </section>
+
+    <!-- Video section -->
+    <section class="video-section">
+        <div class="video-container">
+            <h2>Our Story in Motion</h2>
+            <div class="video-wrapper">
+                <!-- Note: In a real implementation, you would need to edit the video file to remove the last 5 seconds -->
+                <video autoplay muted loop playsinline>
+                    <source src="food vid.mp4" type="video/mp4">
+                    <source src="food vid.mp4" type="video/ogg">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Are section -->
+    <section class="content-section">
+        <h2 class="section-heading">Who We Are</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">
+            We are a passionate team of food lovers, tech innovators, and logistics experts. Founded in 2006 to revolutionize how people experience food delivery in Malawi.
+        </p>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+            We are currently based in Blantyre City close to Kwacha round about in Chimimba House floor number 4.
+        </p>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="contactus.html" class="btn-primary">Visit Our Location</a>
+        </div>
+    </section>
+
+    <!-- Stats section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <h2 class="section-heading" style="color: white;">Our Impact in Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">18+</div>
+                    <div class="stat-label">Years of Service</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Restaurant Partners</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Customer Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission and Values section -->
+    <section class="content-section">
+        <h2 class="section-heading">Our Mission & Values</h2>
+        <div class="content-grid">
+            <div class="content-card">
+                <h3>Mission Statement</h3>
+                <p>Deliver fresh, delicious meals to your doorstep with speed and care, connecting Malawians with their favorite local restaurants.</p>
+            </div>
+            <div class="content-card">
+                <h3>Core Values</h3>
+                <ul>
+                    <li><strong>Freshness First:</strong> Only the best ingredients, sourced daily.</li>
+                    <li><strong>Customer Delight:</strong> Every meal is a moment of joy.</li>
+                    <li><strong>Innovation:</strong> Smart ordering, real-time tracking, and personalized menus.</li>
+                    <li><strong>Sustainability:</strong> Eco-friendly packaging and responsible sourcing.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <h2 class="section-heading">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"QuickBite has transformed how I enjoy meals. The delivery is always fast and food arrives hot and fresh!"</p>
+                    <p class="testimonial-author">- Sarah J., Blantyre</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As a restaurant owner, partnering with QuickBite has increased our sales by 40%. Their platform is amazing!"</p>
+                    <p class="testimonial-author">- Mr. Banda, Restaurant Owner</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The app is so easy to use, and I love tracking my order in real-time. Best delivery service in Malawi!"</p>
+                    <p class="testimonial-author">- David M., Regular Customer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us section -->
+    <section class="content-section" style="background-color: #f8f8f8;">
+        <h2 class="section-heading">Why Choose QuickBite?</h2>
+        <div class="content-grid">
+            <div class="content-card">
+                <h3>Technology</h3>
+                <ul>
+                    <li>Easy-to-use app and website</li>
+                    <li>AI-powered recommendations based on your taste</li>
+                    <li>Real-time order tracking</li>
+                    <li>Secure payment options</li>
+                </ul>
+            </div>
+            <div class="content-card">
+                <h3>Benefits</h3>
+                <ul>
+                    <li>Loyalty rewards program</li>
+                    <li>Exclusive discounts for regular customers</li>
+                    <li>Seasonal specials and limited-time offers</li>
+                    <li>Priority delivery for loyal customers</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="services.html" class="btn-primary">Explore Our Services</a>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h2 style="color: white; margin-bottom: 1rem;">Get Exclusive Deals</h2>
+            <p>Subscribe to our newsletter and get 15% off your first order plus weekly special offers!</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe Now</button>
+            </form>
+            <p style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.8;">By subscribing, you agree to our Privacy Policy</p>
+        </div>
+    </section>
+
+    <!-- Team section -->
+    <section class="team-section">
+        <div class="team-container">
+            <h2 class="section-heading">Meet Our Leadership Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image"></div>
+                    <div class="member-info">
+                        <h4>Praise Masasa</h4>
+                        <p>Founder & CEO</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image"></div>
+                    <div class="member-info">
+                        <h4>Henry Mpokosa</h4>
+                        <p>Head of Culinary Operations</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image"></div>
+                    <div class="member-info">
+                        <h4>Dalitso Bazale</h4>
+                        <p>Technology Director</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image"></div>
+                    <div class="member-info">
+                        <h4>Grace Kumwenda</h4>
+                        <p>Logistics Manager</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer section -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>📧 orders@quickbitedelivery.com</p>
+                    <p>📞 (265) 892-222-222</p>
+                    <p>📍 Serving Downtown & Suburbs</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="Menu.html" style="color: white; text-decoration: none;">Order Food</a></p>
+                    <p><a href="services.html" style="color: white; text-decoration: none;">Our Services</a></p>
+                    <p><a href="contactus.html" style="color: white; text-decoration: none;">Become a Partner</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com" class="social-link facebook">Facebook</a>
+                        <a href="www.instagram.com" class="social-link instagram">Instagram</a>
+                        <a href="www.twitter.com" class="social-link twitter">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 QuickBite Delivery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to content cards when they come into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Apply initial styles for animation
+            const animatedElements = document.querySelectorAll('.content-card, .team-member, .stat-item, .testimonial-card');
+            animatedElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(element);
+            });
+
+            // Newsletter form submission
+            const newsletterForm = document.getElementById('newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert('Thank you for subscribing! Check your email for your 15% discount code.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
